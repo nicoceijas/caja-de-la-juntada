@@ -193,8 +193,8 @@ td.num,th.num{white-space:nowrap}
 .g-linea{position:absolute;top:0;bottom:0;border-left:2px solid var(--bandera)}
 .g-linea.hoy{border-left:2px dashed var(--tinta)}
 .g-linea em{position:absolute;bottom:6px;right:6px;font:600 11.5px var(--f-mono);font-style:normal;white-space:nowrap;color:var(--bandera)}
-.g-linea.hoy em{color:var(--tinta);right:auto;left:6px}
-.g-pie{height:30px}
+.g-linea.hoy em{color:var(--tinta);right:auto;left:6px;bottom:6px}
+.g-pie{height:50px}
 .sw{display:inline-block;width:30px;height:12px;border-radius:999px;flex:none}
 .sw-plan{box-shadow:inset 0 0 0 1.5px var(--pano-3)} .sw-real{background:var(--pano)}
 .sw-pend{background:repeating-linear-gradient(135deg,#fff 0 4px,#E3DACA 4px 8px);box-shadow:inset 0 0 0 1px #BDB29E}
@@ -363,7 +363,7 @@ details.pleg>.cuerpo{padding:0 18px 18px}
         <div><dt>Fecha</dt><dd data-dato="fecha"></dd></div>
         <div><dt>Modalidad</dt><dd>Simulada (Wokwi)</dd></div>
         <div><dt>Plataforma</dt><dd>ESP32 · firmware v0.6.4</dd></div>
-        <div><dt>Materia</dt><dd>Integración Tecnológica / IoT</dd></div>
+        <div><dt>Materia</dt><dd>Integración Tecnológica</dd></div>
         <div><dt>Primer modelo</dt><dd>25/11/2026</dd></div>
       </dl>
       <div class="botones" id="botones-portada">
@@ -392,8 +392,8 @@ details.pleg>.cuerpo{padding:0 18px 18px}
 
 <section class="sec" id="portada-captura" aria-label="Captura de la simulación">
   <figure class="fig">
-    <div class="foto pend" data-ev="EVD-S3-001"><b>PENDIENTE · EVD-S3-001</b><span>Captura de toda la simulación en Wokwi corriendo en estado JUNTADA: circuito completo, OLED con el cronómetro andando y la tira con la luz ambiente encendida.</span></div>
-    <figcaption><b>EVD-S3-001</b>La simulación completa en Wokwi durante una juntada.</figcaption>
+    <img src="assets/evidencias/EVD-S3-005_juntada.png" alt="Simulación completa en Wokwi durante una juntada: cuatro píxeles verdes por los casilleros ocupados, cuatro de luz ambiente cálida, el servo con la bandera alzada y la pantalla con el cronómetro andando." loading="lazy">
+    <figcaption><b>EVD-S3-001</b>La simulación completa en Wokwi durante una juntada (misma captura que EVD-S3-005).</figcaption>
   </figure>
   <p class="nota solo-borrador">Los botones al video demostrativo y al proyecto de Wokwi se agregan en la portada cuando estén los links (cargarlos en <code>PORTADA.video</code> y <code>PORTADA.wokwi</code>; el proyecto de Wokwi tiene que tener <code>TOKEN</code> y <code>CHAT_ID</code>, no las credenciales reales).</p>
 </section>
@@ -419,7 +419,6 @@ details.pleg>.cuerpo{padding:0 18px 18px}
 <section class="sec" id="objetivos">
   <header class="sec-h"><span class="sec-n">2</span><h2>Objetivos</h2></header>
   <p class="bajada">Qué se propuso lograr el proyecto. Cada objetivo específico es verificable y se evalúa en el análisis de resultados (sección 9).</p>
-  <div class="pend solo-borrador" style="margin-bottom:20px"><b>PENDIENTE · Objetivos</b> · aprobar o corregir esta redacción antes de pasar a modo final.</div>
   <div class="general"><b>Objetivo general</b>Desarrollar y validar en simulación un prototipo IoT basado en ESP32 que detecte la presencia de celulares en cuatro casilleros durante una juntada, haga visible con luz, sonido y pantalla cuando alguien retira el suyo, lo registre, lo notifique al grupo por Telegram y detecte fallas de sus propios componentes sin dejar de funcionar.</div>
   <div class="grilla-2" id="lista-objetivos"></div>
 </section>
@@ -955,7 +954,7 @@ Bandera: FALLA (no llegó arriba)
       </dl>
       <div class="evid">
         <figure class="ev"><img src="assets/evidencias/EVD-S3-017_telegram-reconexion.png" alt="Chat de Telegram: los mensajes de inicio de la juntada y de retiro de C3, generados durante el corte, llegan juntos a las 13:19, después de la reconexión, seguidos por el resumen a las 13:20." loading="lazy"><figcaption><b>EVD-S3-017</b>Telegram: los mensajes encolados durante el corte llegan en orden al reconectar.</figcaption></figure>
-        <div class="foto pend" data-ev="EVD-S3-016"><b>PENDIENTE · EVD-S3-016</b><span>OLED con el aviso “WIFI CAIDO (simulado)” en la última línea. El aviso dura 2,5 s después de apretar el pulsador azul.</span></div>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-016_oled-wifi-caido.png" alt="Pantalla OLED en estado LISTA: “LISTOS!”, “4 celulares”, “Apreta el boton para empezar” y en la última línea el aviso “WIFI CAIDO (simulado)”." loading="lazy"><figcaption><b>EVD-S3-016</b>Aviso “WIFI CAIDO (simulado)” en la última línea de la pantalla; la caja sigue funcionando.</figcaption></figure>
         <p class="log-t">Consola · EVD-S3-015 · desde la línea con la versión del firmware</p>
         <pre class="log">Caja de la juntada - Sprint 2 - firmware v0.6.4 (S1.7 + WiFi + Telegram)
 Estado inicial: ESPERA
@@ -1113,7 +1112,6 @@ Bandera: confirmada
 <section class="sec" id="conclusiones">
   <header class="sec-h"><span class="sec-n">12</span><h2>Conclusiones</h2></header>
   <p class="bajada">Reflexión sobre el proyecto y lo aprendido.</p>
-  <div class="pend solo-borrador" style="margin-bottom:20px"><b>PENDIENTE · Conclusiones</b> · borrador para aprobar o reescribir.</div>
   <div class="cols">
     <div class="prosa">
       <p>La Caja de la juntada cumple su propósito en simulación: detecta los celulares, convierte el inicio de la juntada en un momento con su propia señal (botón, sonido y bandera), hace visible a quien rompe el acuerdo y lo comunica al grupo. El cambio de la traba por la bandera definió el carácter del producto: la caja no vigila ni castiga, hace visible un acuerdo entre amigos.</p>
@@ -2698,17 +2696,16 @@ const MODO_FINAL = false;
 
 // Portada. null = pendiente.
 const PORTADA = {
-  integrante: null,           // "Nombre Apellido"
-  fecha: null,                // "dd/mm/2026"
+  integrante: "Nicolás Ceijas",
+  fecha: "28/11/2026",
   video: null,                // link al video demostrativo
   wokwi: null                 // link público al proyecto de Wokwi (sin credenciales)
 };
 
 // Hitos del Gantt. fecha null = pendiente.
 const HITOS = [
-  { nombre: "Primer modelo", fecha: "2026-11-25" },
-  { nombre: "Entrega final", fecha: null },
-  { nombre: "Defensa",       fecha: null }
+  { nombre: "Entrega y defensa", fecha: "2026-11-25" },
+  { nombre: "Envío del informe", fecha: "2026-11-28" }
 ];
 
 // Gantt. plan: [inicio, fin] (fin incluido). dias: días en que se trabajó en la tarea.
@@ -2773,8 +2770,8 @@ const PRUEBAS = [
   { id: "PRB-S1-002", que: "Sensores con confirmación, histéresis y falla", fecha: "16/11/2026", estado: "ok", res: "6 de 6 pruebas OK, incluida la falla a los 2 s al borrar el cable AO de C3." },
   { id: "PRB-S1-003", que: "Máquina de estados (recorrido de 13 pasos)", fecha: "18/11/2026", estado: "ok", res: "Recorrido completo OK. Ajuste v0.3.1 (fecha del retiro) verificado el mismo día." },
   { id: "PRB-S1-004", que: "Traba con servo", fecha: "20/11/2026", estado: "no", res: "No se ejecutó: el diseño cambió a la bandera (DEC-020)." },
-  { id: "PRB-S1-005", que: "Bandera y falla de actuador", fecha: "28/11/2026", estado: "ok", res: "Cubierta por ESC-003: confirmación con el interruptor cerrado y falla a los 2 s con el interruptor abierto." },
-  { id: "ESC-001 a 004", que: "Escenarios de la modalidad simulada (v0.6.4)", fecha: "28/11/2026", estado: "ok", res: "Los cuatro dieron el comportamiento esperado; evidencias en cada ficha." }
+  { id: "PRB-S1-005", que: "Bandera y falla de actuador", fecha: "25/11/2026", estado: "ok", res: "Cubierta por ESC-003: confirmación con el interruptor cerrado y falla a los 2 s con el interruptor abierto." },
+  { id: "ESC-001 a 004", que: "Escenarios de la modalidad simulada (v0.6.4)", fecha: "25/11/2026", estado: "ok", res: "Los cuatro dieron el comportamiento esperado; evidencias en cada ficha." }
 ];
 
 // Curva de los LDR (PRB-S1-001).
@@ -2790,7 +2787,7 @@ const LDR_CURVA = {
 // Registro de evidencias. estado: "pedida" | "recibida" | "integrada" | "rechazada"
 const EVIDENCIAS = [
   { id: "EVD-S1-001", que: "Planilla de la curva de los 4 LDR", sec: "8 · Ensayos", estado: "integrada", nota: "Datos integrados desde el registro de pruebas" },
-  { id: "EVD-S3-001", que: "Simulación completa en JUNTADA", sec: "Portada", estado: "pedida" },
+  { id: "EVD-S3-001", que: "Simulación completa en JUNTADA", sec: "Portada", estado: "integrada", nota: "Misma captura que EVD-S3-005" },
   { id: "EVD-S3-002", que: "Circuito completo en Wokwi (wire diagram)", sec: "5 · Conexiones", estado: "integrada" },
   { id: "EVD-S3-003", que: "Consola de una juntada completa", sec: "8 · ESC-001", estado: "integrada" },
   { id: "EVD-S3-004", que: "Simulación en ESPERA (estado inicial)", sec: "8 · ESC-001", estado: "integrada" },
@@ -2805,26 +2802,26 @@ const EVIDENCIAS = [
   { id: "EVD-S3-013", que: "OLED y tira con la falla de la bandera", sec: "8 · ESC-003", estado: "integrada" },
   { id: "EVD-S3-014", que: "Telegram: falla de actuador", sec: "8 · ESC-003", estado: "integrada" },
   { id: "EVD-S3-015", que: "Consola de la caída y reconexión del WiFi", sec: "8 · ESC-004", estado: "integrada" },
-  { id: "EVD-S3-016", que: "OLED con “WIFI CAIDO (simulado)”", sec: "8 · ESC-004", estado: "rechazada", nota: "La captura recibida muestra la pantalla de ESPERA, sin el aviso" },
+  { id: "EVD-S3-016", que: "OLED con “WIFI CAIDO (simulado)”", sec: "8 · ESC-004", estado: "integrada", nota: "Reemplaza a una primera captura que no mostraba el aviso" },
   { id: "EVD-S3-017", que: "Telegram: mensajes después de reconectar", sec: "8 · ESC-004", estado: "integrada" }
 ];
 
 // Checklist de la consigna. estado: "ok" | "parcial" | "pendiente"
 const CHECKLIST = [
-  { item: "Portada: nombre del proyecto, integrantes y fecha", sec: "portada", estado: "parcial", nota: "Faltan nombre y fecha" },
+  { item: "Portada: nombre del proyecto, integrantes y fecha", sec: "portada", estado: "ok" },
   { item: "Introducción: contexto, problema y relevancia del IoT", sec: "introduccion", estado: "ok" },
-  { item: "Objetivos generales y específicos", sec: "objetivos", estado: "parcial", nota: "Redacción a aprobar" },
-  { item: "Diagrama de Gantt: orden de tareas y tiempo estimado", sec: "gantt", estado: "parcial", nota: "Faltan las fechas de entrega y defensa" },
+  { item: "Objetivos generales y específicos", sec: "objetivos", estado: "ok" },
+  { item: "Diagrama de Gantt: orden de tareas y tiempo estimado", sec: "gantt", estado: "ok" },
   { item: "Diagrama de bloques: sensores, actuadores, microcontrolador, comunicaciones", sec: "bloques", estado: "ok" },
   { item: "Esquema de conexiones con convención de colores", sec: "conexiones", estado: "ok" },
   { item: "Descripción del hardware y software", sec: "hardware-software", estado: "ok" },
   { item: "Código fuente ordenado y comentado", sec: "codigo", estado: "ok" },
   { item: "Ensayos: escenarios, resultados esperados y observados, ajustes", sec: "ensayos", estado: "ok" },
   { item: "Análisis de resultados: logros, problemas, mejoras", sec: "analisis", estado: "ok" },
-  { item: "Conclusiones y mejoras futuras", sec: "conclusiones", estado: "parcial", nota: "Borrador a aprobar; mejoras en la sección 11" },
+  { item: "Conclusiones y mejoras futuras", sec: "conclusiones", estado: "ok", nota: "Mejoras en la sección 11" },
   { item: "Modalidad simulada: al menos 2 fallas de componentes con la plantilla", sec: "ensayos", estado: "ok", nota: "3 fallas + funcionamiento normal" },
   { item: "Prototipo funcional (simulado)", sec: "ensayos", estado: "ok", nota: "Presentado el 25/11/2026" },
-  { item: "Defensa oral: recorrido por el simulador", sec: "anexos", estado: "pendiente", nota: "Fecha a confirmar" }
+  { item: "Defensa oral: recorrido por el simulador", sec: "anexos", estado: "ok", nota: "25/11/2026" }
 ];
 </script>
 
@@ -2888,7 +2885,7 @@ const CHECKLIST = [
     });
   });
   let lineas = "";
-  HITOS.filter(h => h.fecha).forEach(h => { lineas += `<i class="g-linea" style="left:${X(h.fecha) + 0.5 / dias * 100}%"><em>◆ ${esc(h.nombre)} · ${D(h.fecha).toLocaleDateString("es-AR")}</em></i>`; });
+  HITOS.filter(h => h.fecha).forEach((h, i) => { lineas += `<i class="g-linea" style="left:${X(h.fecha) + 0.5 / dias * 100}%"><em style="bottom:${6 + i * 18}px">◆ ${esc(h.nombre)} · ${D(h.fecha).toLocaleDateString("es-AR")}</em></i>`; });
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
   if (hoy >= ini && hoy < fin) lineas += `<i class="g-linea hoy" style="left:${((hoy - ini) / 86400000 + 0.5) / dias * 100}%"><em>Hoy</em></i>`;
   $("#gantt-diagrama").innerHTML = `<div class="g-tabla">${filas}<div class="g-pie"></div><div class="g-lineas">${lineas}</div></div>`;
