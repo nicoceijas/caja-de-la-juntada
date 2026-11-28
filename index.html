@@ -2740,11 +2740,8 @@ const GANTT = [
     { t: "S2.5 Firestore (reprogramado a desarrollos futuros)", plan: ["2026-11-19","2026-11-25"], dias: null, estado: "pendiente", horas: 2.5 },
     { t: "S2.6 Ensayo general y presentación",               plan: ["2026-11-23","2026-11-25"], dias: ["2026-11-25"], estado: "hecho", horas: 1.5 }
   ]},
-  { fase: "Sprints 3 a 6 · Planificados", plan: ["2026-11-26", "2026-12-23"], tareas: [
-    { t: "S3 App de configuración",                          plan: ["2026-11-26","2026-12-02"], dias: null, estado: "pendiente", horas: 8 },
-    { t: "S4 Cola persistente y ranking",                    plan: ["2026-12-03","2026-12-09"], dias: null, estado: "pendiente", horas: 10 },
-    { t: "S5 Documentación de escenarios y diagramas",       plan: ["2026-12-10","2026-12-16"], dias: null, estado: "pendiente", horas: 8 },
-    { t: "S6 Informe final y defensa",                       plan: ["2026-12-17","2026-12-23"], dias: null, estado: "pendiente", horas: 8 }
+  { fase: "Cierre", plan: ["2026-11-26", "2026-11-28"], tareas: [
+    { t: "Informe final y documentación de escenarios",     plan: ["2026-11-26","2026-11-28"], dias: ["2026-11-27","2026-11-28"], estado: "hecho", horas: null }
   ]}
 ];
 
@@ -2887,7 +2884,8 @@ const CHECKLIST = [
   let lineas = "";
   HITOS.filter(h => h.fecha).forEach((h, i) => { lineas += `<i class="g-linea" style="left:${X(h.fecha) + 0.5 / dias * 100}%"><em style="bottom:${6 + i * 18}px">◆ ${esc(h.nombre)} · ${D(h.fecha).toLocaleDateString("es-AR")}</em></i>`; });
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  if (hoy >= ini && hoy < fin) lineas += `<i class="g-linea hoy" style="left:${((hoy - ini) / 86400000 + 0.5) / dias * 100}%"><em>Hoy</em></i>`;
+  const hoyEsHito = HITOS.some(h => h.fecha && D(h.fecha).getTime() === hoy.getTime());
+  if (hoy >= ini && hoy < fin && !hoyEsHito) lineas += `<i class="g-linea hoy" style="left:${((hoy - ini) / 86400000 + 0.5) / dias * 100}%"><em>Hoy</em></i>`;
   $("#gantt-diagrama").innerHTML = `<div class="g-tabla">${filas}<div class="g-pie"></div><div class="g-lineas">${lineas}</div></div>`;
   if (HITOS.every(h => h.fecha)) $("#pend-hitos").remove();
   const corta = s => D(s).toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" });
