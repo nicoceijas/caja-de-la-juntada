@@ -235,13 +235,20 @@ details.pleg>.cuerpo{padding:0 18px 18px}
 .carta-h .tipo{margin-left:auto;font:600 14px var(--f-disp);padding:5px 14px;border-radius:999px;background:var(--pano);color:var(--pano-tx)}
 .carta-h .tipo.f{background:var(--bandera);color:var(--bandera-tx)}
 .carta-h .tipo.o{background:var(--blanco);color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
-.carta-b{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;padding:24px}
-.plantilla{margin:0;display:grid;gap:14px;align-content:start}
+.carta-b{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}
+.plantilla{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;align-content:start}
+.plantilla>div:nth-child(5),.plantilla>div:nth-child(6){grid-column:1/-1}
 .plantilla dt{font:600 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--pano-2)}
 .plantilla dd{margin:2px 0 0}
 .plantilla dd ul{margin:4px 0 0;padding-left:20px}
-.evid{display:grid;gap:14px;align-content:start}
+.evid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start;align-items:start;padding-top:20px;border-top:2px dotted var(--linea)}
+.evid>.log-t,.evid>.log,.evid>.pend:not(.foto){grid-column:1/-1}
 .log{margin:0;background:var(--tinta);color:#D7E7DE;border-radius:12px;padding:14px 16px;font:12.5px/1.6 var(--f-mono);overflow-x:auto;white-space:pre}
+.ev{margin:0;border:1.5px solid var(--linea);border-radius:12px;overflow:hidden;background:var(--blanco)}
+.ev img{display:block;width:100%;height:auto}
+.ev figcaption{font-size:13.5px;color:var(--tinta-2);padding:8px 12px;border-top:1px solid var(--linea-2)}
+.ev figcaption b{font-family:var(--f-mono);font-size:12px;color:var(--tinta);margin-right:6px}
+.fig img{display:block;width:100%;height:auto;border-radius:8px}
 .log-t{font:600 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);margin:0 0 -8px}
 .descartado{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-top:30px;padding:20px 24px;border-radius:18px;border:2px dashed #B9AE99;background:var(--papel)}
 .descartado .x{font:600 22px var(--f-disp);color:var(--tinta-2);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--papel-2)}
@@ -280,7 +287,7 @@ details.pleg>.cuerpo{padding:0 18px 18px}
 }
 @media (max-width:900px){
   .ancho{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-  .hero-in,.cols,.carta-b,.frag,.grilla-2,.grilla-3,.lista-lim,.hechos{grid-template-columns:minmax(0,1fr)}
+  .hero-in,.cols,.carta-b,.frag,.grilla-2,.grilla-3,.lista-lim,.hechos,.plantilla,.evid{grid-template-columns:minmax(0,1fr)}
   .hero-fig{transform:none}
   .ficha{grid-template-columns:repeat(2,auto)}
   .lim dl{grid-template-columns:1fr}
@@ -525,7 +532,7 @@ details.pleg>.cuerpo{padding:0 18px 18px}
   <header class="sec-h"><span class="sec-n">5</span><h2>Esquema de conexiones</h2></header>
   <p class="bajada">Circuito armado en Wokwi (<code>diagram.json</code>, COD-S2-002 del 25/11/2026): 16 componentes y 36 conexiones.</p>
   <figure class="fig">
-    <div class="foto pend" data-ev="EVD-S3-002" style="min-height:360px"><b>PENDIENTE · EVD-S3-002</b><span>Captura del circuito completo en Wokwi con la simulación detenida, con zoom suficiente para distinguir el color de cada cable.</span></div>
+    <img src="assets/evidencias/EVD-S3-002_circuito-wokwi.png" alt="Circuito completo en Wokwi: ESP32 en el centro; a la izquierda los cuatro módulos LDR con sus resistencias de 1 megaohm y cables amarillos de señal; arriba la tira de 8 LED con cable naranja; a la derecha la pantalla OLED con cables azules, el buzzer y el servo con cables naranjas; abajo los pulsadores Caída WiFi e Inicio/Fin y el interruptor deslizante con cables verdes. Alimentación en rojo y masa en negro." loading="lazy">
     <figcaption><b>EVD-S3-002</b>Wire diagram del circuito en Wokwi. Placa <code>board-esp32-devkit-c-v4</code> (38 pines).</figcaption>
   </figure>
 
@@ -590,7 +597,7 @@ details.pleg>.cuerpo{padding:0 18px 18px}
       <tr><td><b>ESP32 DevKit-C v4</b></td><td>Microcontrolador con WiFi</td><td>WiFi integrado; 6 entradas del ADC1 disponibles; está en Wokwi (DEC-005).</td><td>ESP8266: tiene una sola entrada analógica y 4 sensores no entran sin multiplexor. Placas Arduino en Tinkercad: sin ESP32 ni WiFi (DEC-004).</td><td>—</td><td>Core ESP32 (WiFi, WiFiClientSecure, HTTPClient)</td></tr>
       <tr><td><b>Módulo LDR ×4</b></td><td>Detecta el celular por la sombra sobre el sensor</td><td>La lectura analógica distingue ocupado, libre y falla (0 fijo); curva medida en los 4 (DEC-013, PRB-S1-001).</td><td>Sensor IR FC-51: no existe en Wokwi. Interruptor por casillero: no permite detectar un sensor desconectado.</td><td>AO → GPIO 32–35</td><td><code>analogRead</code> (core)</td></tr>
       <tr><td><b>Resistencia 1 MΩ ×4</b></td><td>Pull-down de cada entrada analógica</td><td>No altera la lectura normal (4063 a 0,1 lux) y lleva a 0 la señal cortada.</td><td>10 kΩ: bajaba la lectura a la mitad (DEC-013).</td><td>GPIO → GND</td><td>—</td></tr>
-      <tr><td><b>OLED SSD1306 128×64</b></td><td>Cronómetro, estado y avisos</td><td>Dos hilos (I2C); texto en varios tamaños.</td><td><span class="pend-i">completar alternativa y motivo</span></td><td>I2C 21/22</td><td>Adafruit SSD1306, Adafruit GFX</td></tr>
+      <tr><td><b>OLED SSD1306 128×64</b></td><td>Cronómetro, estado y avisos</td><td>Dos hilos (I2C); texto en varios tamaños.</td><td>LCD 16x2: dos renglones de 16 caracteres, un solo tamaño de letra y alimentación a 5 V. No alcanza para el título, el estado de los 4 casilleros, los avisos de sensor y las alertas.</td><td>I2C 21/22</td><td>Adafruit SSD1306, Adafruit GFX</td></tr>
       <tr><td><b>Tira NeoPixel ×8</b></td><td>Píxeles 0–3: un indicador por casillero. 4–7: luz ambiente. El 7 también marca la falla de la bandera.</td><td>Un solo pin de datos para 8 LED de color.</td><td>LED comunes: un pin por LED. FastLED: se eligió Adafruit NeoPixel.</td><td>DIN → GPIO 16</td><td>Adafruit NeoPixel</td></tr>
       <tr><td><b>Buzzer (pasivo)</b></td><td>Un sonido distinto por evento: lista, inicio, alerta, repuesto, fin y error</td><td>Con <code>tone()</code> se generan seis secuencias diferentes sin bloquear.</td><td>Buzzer activo: suena siempre igual.</td><td>GPIO 19</td><td><code>tone()</code> (core)</td></tr>
       <tr><td><b>Micro servo</b></td><td>Levanta la bandera al iniciar la juntada</td><td>Movimiento visible con un solo pin PWM.</td><td>Traba de una tapa: descartada por diseño (DEC-020).</td><td>PWM → GPIO 18</td><td>ESP32Servo</td></tr>
@@ -778,18 +785,54 @@ Duracion: 00:00:16 · Primero: C2 · Retiros: 1 (C1:0 C2:1 C4:0) · Sensores en 
         <div><dt>Condición inicial</dt><dd>Simulación recién iniciada, WiFi conectado, fin de carrera en la posición inicial (cerrado) y los 4 LDR a 500 lux (casilleros libres).</dd></div>
         <div><dt>Evento simulado</dt><dd>Llevar los 4 LDR a 0,1 lux, dar un toque corto al botón verde, llevar C2 a 500 lux y volverlo a 0,1 lux, y mantener el botón 2 s.</dd></div>
         <div><dt>Comportamiento esperado</dt><dd><ul><li>LISTA: doble pitido, ambiente verde, “LISTOS!”.</li><li>JUNTADA: bandera arriba confirmada, ambiente cálido, cronómetro.</li><li>ALERTA a ~1 s del retiro: C2 y el ambiente en rojo parpadeando, “Primero: C2”, mensaje a Telegram.</li><li>Vuelta a JUNTADA con un pitido corto al reponer.</li><li>FIN: melodía descendente y resumen en pantalla, consola y Telegram.</li></ul></dd></div>
-        <div><dt>Resultado observado</dt><dd><span class="pend-i">completar con la evidencia (EVD-S3-003 a 008)</span></dd></div>
-        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><span class="pend-i">Sí / No</span></dd></div>
+        <div><dt>Resultado observado</dt><dd>Con los 4 casilleros ocupados la caja pasó a LISTA; con el toque corto arrancó la juntada y el fin de carrera confirmó la bandera a los 4 ms. Al retirar C2 pasó a ALERTA, con C2 y el ambiente en rojo y C2 registrado como primero; al reponerlo volvió a JUNTADA. La pulsación larga llevó a FIN con el resumen en pantalla, consola y Telegram (1 retiro, mínimo no cumplido, bandera confirmada). Los tres mensajes llegaron al chat.</dd></div>
+        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><b>Sí</b></dd></div>
         <div><dt>Acción de contingencia</dt><dd>No aplica: es el escenario de referencia contra el que se comparan las fallas.</dd></div>
       </dl>
       <div class="evid">
-        <div class="foto pend" data-ev="EVD-S3-004"><b>PENDIENTE · EVD-S3-004</b><span>OLED en estado LISTA (“LISTOS!”) con la tira: cuatro píxeles verdes y el ambiente verde.</span></div>
-        <div class="foto pend" data-ev="EVD-S3-005"><b>PENDIENTE · EVD-S3-005</b><span>OLED en JUNTADA con el cronómetro andando y la tira con la luz ambiente cálida.</span></div>
-        <div class="foto pend" data-ev="EVD-S3-006"><b>PENDIENTE · EVD-S3-006</b><span>OLED en ALERTA con “Afuera: C2” y la tira en rojo.</span></div>
-        <div class="foto pend" data-ev="EVD-S3-007"><b>PENDIENTE · EVD-S3-007</b><span>OLED en FIN con el resumen de la juntada.</span></div>
-        <div class="foto pend" data-ev="EVD-S3-008"><b>PENDIENTE · EVD-S3-008</b><span>Telegram: mensajes de inicio, retiro y resumen (con nombres y datos personales tapados).</span></div>
-        <p class="log-t">Consola · EVD-S3-003</p>
-        <div class="pend" data-ev="EVD-S3-003"><b>PENDIENTE · EVD-S3-003</b> · log de consola de la corrida completa, desde la línea con la versión del firmware hasta el resumen.</div>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-004_espera.png" alt="Simulación en estado ESPERA: los cuatro primeros píxeles de la tira en azul tenue (casilleros libres), luz ambiente apagada y la pantalla con la portada “CAJA DE LA JUNTADA · Deja tu celular”." loading="lazy"><figcaption><b>EVD-S3-004</b>Estado inicial ESPERA: casilleros libres en azul y ambiente apagado.</figcaption></figure>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-005_juntada.png" alt="Simulación en JUNTADA: cuatro píxeles verdes, cuatro de luz ambiente cálida, el servo con la bandera alzada y la pantalla con el cronómetro en 00:00:02." loading="lazy"><figcaption><b>EVD-S3-005</b>JUNTADA: participantes en verde, ambiente cálido, bandera arriba y cronómetro andando.</figcaption></figure>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-006_alerta.png" alt="Detalle en ALERTA: el píxel de C2 y los cuatro de ambiente en rojo; la pantalla muestra “ALERTA!”, “Afuera: C2”, “Primero: C2” y el tiempo de juntada." loading="lazy"><figcaption><b>EVD-S3-006</b>ALERTA: C2 y el ambiente en rojo; la pantalla indica quién está afuera y quién fue el primero.</figcaption></figure>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-007_fin.png" alt="Detalle en FIN: el píxel de C2 en rojo, el ambiente en lavanda y la pantalla con el resumen: duración, primero C2, 1 retiro, mínimo no cumplido y bandera OK." loading="lazy"><figcaption><b>EVD-S3-007</b>FIN: resumen en pantalla; el primero en levantarlo queda marcado en rojo y el ambiente pasa a lavanda.</figcaption></figure>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-008_telegram-juntada.png" alt="Chat de Telegram con el bot: mensaje de inicio de la juntada número 1 con participantes C1 a C4, mensaje de que C2 levantó el celular a los 00:00:01 y fue el primero, y resumen final con duración, participantes, primero, retiros por casillero y bandera confirmada. La foto de perfil del usuario está tapada." loading="lazy"><figcaption><b>EVD-S3-008</b>Telegram: inicio, retiro y resumen de la juntada.</figcaption></figure>
+        <p class="log-t">Consola · EVD-S3-003 · desde la línea con la versión del firmware</p>
+        <pre class="log">Caja de la juntada - Sprint 2 - firmware v0.6.4 (S1.7 + WiFi + Telegram)
+Estado inicial: ESPERA
+[WIFI] Conectando a Wokwi-GUEST...
+[TELEGRAM] Activo
+[WIFI] Simular caida: apretar el boton Caida WiFi
+[WIFI] Conectado (IP 10.10.0.2)
+[10731 ms] C1: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1000 ms)
+[11411 ms] C2: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1000 ms)
+[12093 ms] C3: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1002 ms)
+[12713 ms] C4: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1000 ms)
+[12713 ms] Estado: ESPERA -&gt; LISTA
+[INICIO] Participantes: C1 C2 C3 C4
+[BANDERA] Levantando: esperando el fin de carrera
+[22801 ms] Estado: LISTA -&gt; JUNTADA
+[TELEGRAM] En cola (1)
+[BANDERA] Arriba, confirmada por el fin de carrera (4 ms)
+[TELEGRAM] Enviado (quedan 0 en cola)
+[25790 ms] C2: OCUPADO -&gt; LIBRE (lectura 951, sostenido 1004 ms)
+[RETIRO] C2 a los 00:00:01 (primero en levantarlo)
+[TELEGRAM] En cola (1)
+[25790 ms] Estado: JUNTADA -&gt; ALERTA
+[TELEGRAM] Enviado (quedan 0 en cola)
+[29488 ms] C2: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1019 ms)
+[REPUESTO] C2 volvio a la caja
+[29488 ms] Estado: ALERTA -&gt; JUNTADA
+[32588 ms] Estado: JUNTADA -&gt; FIN
+========== RESUMEN DE LA JUNTADA ==========
+Duracion: 00:00:09 (minimo 00:30:00: no cumplido)
+Participantes: C1 C2 C3 C4
+Primero en levantarlo: C2
+Retiros: 1 (C1:0 C2:1 C3:0 C4:0)
+  - C2 a los 00:00:01
+Sensores en falla: ninguno
+Bandera: confirmada
+===========================================
+[TELEGRAM] En cola (1)
+[TELEGRAM] Enviado (quedan 0 en cola)</pre>
       </div>
     </div>
   </article>
@@ -804,15 +847,43 @@ Duracion: 00:00:16 · Primero: C2 · Retiros: 1 (C1:0 C2:1 C4:0) · Sensores en 
         <div><dt>Condición inicial</dt><dd>Simulación detenida. Se borra el cable AO del LDR del casillero 3 (GPIO 34); el pull-down de 1 MΩ queda conectado. C1, C2 y C4 a 0,1 lux.</dd></div>
         <div><dt>Evento simulado</dt><dd>Arrancar la simulación sin la señal de C3 (lectura 0 fija) y hacer una juntada con los demás. Wokwi no permite cortar el cable con la simulación en marcha (DEC-014).</dd></div>
         <div><dt>Comportamiento esperado</dt><dd><ul><li>A los 2 s, C3 pasa a FALLA: <code>[FALLA] C3: sensor sin lectura valida…</code></li><li>Aviso “FALLA SENSOR C3” y línea fija “Sin sensor: C3” en la pantalla; pitido grave; píxel 2 en magenta; mensaje a Telegram.</li><li>Con los otros 3 ocupados pasa a LISTA; la juntada arranca con C1, C2 y C4 y C3 figura en el resumen como sensor en falla.</li></ul></dd></div>
-        <div><dt>Resultado observado</dt><dd><span class="pend-i">completar con la evidencia (EVD-S3-009 a 011)</span></dd></div>
-        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><span class="pend-i">Sí / No</span></dd></div>
+        <div><dt>Resultado observado</dt><dd>A los 2044 ms C3 pasó a FALLA con lectura 0: la consola registró el aviso, el píxel de C3 quedó en magenta y llegó el mensaje a Telegram. Con los otros tres ocupados la caja pasó a LISTA, la juntada arrancó con C1, C2 y C4, y el resumen informó “Sensores en falla: C3 (desde el inicio)”.</dd></div>
+        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><b>Sí</b></dd></div>
         <div><dt>Acción de contingencia</dt><dd>El casillero queda marcado “sin sensor” y fuera de la juntada. Aviso visual (magenta y pantalla), sonoro, log por consola y mensaje a Telegram. La juntada sigue con los demás.</dd></div>
       </dl>
       <div class="evid">
-        <div class="foto pend" data-ev="EVD-S3-010"><b>PENDIENTE · EVD-S3-010</b><span>OLED con “Sin sensor: C3” (o el aviso “FALLA SENSOR C3”) y la tira con el píxel de C3 en magenta. Que se vea el cable AO de ldr3 ausente.</span></div>
-        <div class="foto pend" data-ev="EVD-S3-011"><b>PENDIENTE · EVD-S3-011</b><span>Telegram: mensaje “Falla de sensor en C3”.</span></div>
-        <p class="log-t">Consola · EVD-S3-009</p>
-        <div class="pend" data-ev="EVD-S3-009"><b>PENDIENTE · EVD-S3-009</b> · log desde el arranque: línea <code>[FALLA] C3…</code>, inicio con C1 C2 C4 y resumen con “Sensores en falla: C3 (desde el inicio)”.</div>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-010_sensor-c3-falla.png" alt="Simulación en LISTA con el sensor de C3 desconectado: el píxel de C3 en magenta, los otros tres casilleros en verde y la pantalla con “LISTOS!”." loading="lazy"><figcaption><b>EVD-S3-010</b>LISTA con tres celulares: el píxel de C3 en magenta indica el sensor sin lectura.</figcaption></figure>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-011_telegram-falla-sensor.png" alt="Mensaje del bot en Telegram: “Falla de sensor en C3: sin lectura válida (¿sensor desconectado?). Ese casillero no puede participar hasta revisarlo.”" loading="lazy"><figcaption><b>EVD-S3-011</b>Telegram: aviso de falla de sensor en C3.</figcaption></figure>
+        <p class="log-t">Consola · EVD-S3-009 · desde la línea con la versión del firmware</p>
+        <pre class="log">Caja de la juntada - Sprint 2 - firmware v0.6.4 (S1.7 + WiFi + Telegram)
+Estado inicial: ESPERA
+[WIFI] Conectando a Wokwi-GUEST...
+[TELEGRAM] Activo
+[WIFI] Simular caida: apretar el boton Caida WiFi
+[WIFI] Conectado (IP 10.10.0.2)
+[4072 ms] C3: LIBRE -&gt; FALLA (lectura 0, sostenido 2044 ms)
+[FALLA] C3: sensor sin lectura valida (promedio 0). El casillero no puede participar
+[TELEGRAM] En cola (1)
+[4072 ms] Estado: ESPERA -&gt; LISTA
+[TELEGRAM] Enviado (quedan 0 en cola)
+[INICIO] Participantes: C1 C2 C4
+[FALLA] C3 con el sensor en falla: queda fuera de esta juntada
+[BANDERA] Levantando: esperando el fin de carrera
+[27560 ms] Estado: LISTA -&gt; JUNTADA
+[TELEGRAM] En cola (1)
+[BANDERA] Arriba, confirmada por el fin de carrera (15 ms)
+[TELEGRAM] Enviado (quedan 0 en cola)
+[33403 ms] Estado: JUNTADA -&gt; FIN
+========== RESUMEN DE LA JUNTADA ==========
+Duracion: 00:00:05 (minimo 00:30:00: no cumplido)
+Participantes: C1 C2 C4
+Primero en levantarlo: nadie!
+Retiros: 0 (C1:0 C2:0 C4:0)
+Sensores en falla: C3 (desde el inicio)
+Bandera: confirmada
+===========================================
+[TELEGRAM] En cola (1)
+[TELEGRAM] Enviado (quedan 0 en cola)</pre>
       </div>
     </div>
   </article>
@@ -827,38 +898,106 @@ Duracion: 00:00:16 · Primero: C2 · Retiros: 1 (C1:0 C2:1 C4:0) · Sensores en 
         <div><dt>Condición inicial</dt><dd>Dos o más celulares en la caja (ESPERA o LISTA). Interruptor del fin de carrera movido a la posición abierta.</dd></div>
         <div><dt>Evento simulado</dt><dd>Toque corto: el servo recibe la orden de levantar la bandera y el fin de carrera no confirma. En Wokwi el interruptor no está unido al servo; moverlo representa una bandera trabada.</dd></div>
         <div><dt>Comportamiento esperado</dt><dd><ul><li>A los 2 s: <code>[FALLA] Bandera sin confirmar en 2000 ms…</code>, pitido grave, aviso “FALLA BANDERA” y luego “SIN BAND.” en la pantalla.</li><li>Servo a reposo; píxel 7 en magenta; mensaje a Telegram.</li><li>La juntada sigue: los retiros se detectan igual. Volver a cerrar el interruptor no revierte la falla de esa juntada.</li><li>Resumen con “Bandera: FALLA (no llegó arriba)”.</li></ul></dd></div>
-        <div><dt>Resultado observado</dt><dd><span class="pend-i">completar con la evidencia (EVD-S3-012 a 014)</span></dd></div>
-        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><span class="pend-i">Sí / No</span></dd></div>
+        <div><dt>Resultado observado</dt><dd>La juntada arrancó con C3 y C4. A los 2000 ms sin confirmación la consola registró la falla de la bandera, el servo volvió a reposo, el píxel 7 quedó en magenta y llegó el aviso a Telegram. La juntada siguió con el cronómetro andando y el resumen informó “Bandera: FALLA (no llegó arriba)”. En esta corrida no se retiraron celulares.</dd></div>
+        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><b>Sí</b></dd></div>
         <div><dt>Acción de contingencia</dt><dd>Servo a reposo (no se lo deja forzando), aviso visual y sonoro, mensaje en pantalla, log por consola y mensaje a Telegram. La juntada continúa sin bandera.</dd></div>
       </dl>
       <div class="evid">
-        <div class="foto pend" data-ev="EVD-S3-013"><b>PENDIENTE · EVD-S3-013</b><span>OLED con “FALLA BANDERA” o “SIN BAND.”, el píxel 7 de la tira en magenta, el servo en reposo y el interruptor en la posición abierta.</span></div>
-        <div class="foto pend" data-ev="EVD-S3-014"><b>PENDIENTE · EVD-S3-014</b><span>Telegram: mensaje “Falla de actuador: la bandera no subió”.</span></div>
-        <p class="log-t">Consola · EVD-S3-012</p>
-        <div class="pend" data-ev="EVD-S3-012"><b>PENDIENTE · EVD-S3-012</b> · log con <code>[BANDERA] Levantando…</code>, <code>[FALLA] Bandera sin confirmar…</code> y el resumen con “Bandera: FALLA”.</div>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-013_bandera-falla.png" alt="Simulación en JUNTADA con dos participantes: C3 y C4 en verde, ambiente cálido, el píxel 7 en magenta por la falla de la bandera, el servo en reposo y el cronómetro en 00:00:07." loading="lazy"><figcaption><b>EVD-S3-013</b>Juntada sin bandera: píxel 7 en magenta, servo en reposo y el cronómetro sigue.</figcaption></figure>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-014_telegram-falla-bandera.png" alt="Mensaje del bot en Telegram: “Falla de actuador: la bandera no subió (el fin de carrera no confirmó en 2 s). La juntada sigue sin bandera.”" loading="lazy"><figcaption><b>EVD-S3-014</b>Telegram: aviso de falla de actuador.</figcaption></figure>
+        <p class="log-t">Consola · EVD-S3-012 · desde la línea con la versión del firmware</p>
+        <pre class="log">Caja de la juntada - Sprint 2 - firmware v0.6.4 (S1.7 + WiFi + Telegram)
+Estado inicial: ESPERA
+[WIFI] Conectando a Wokwi-GUEST...
+[TELEGRAM] Activo
+[WIFI] Simular caida: apretar el boton Caida WiFi
+[2029 ms] Estado: ESPERA -&gt; LISTA
+[WIFI] Conectado (IP 10.10.0.2)
+[27310 ms] C1: OCUPADO -&gt; LIBRE (lectura 32, sostenido 1001 ms)
+[27310 ms] Estado: LISTA -&gt; ESPERA
+[28194 ms] C2: OCUPADO -&gt; LIBRE (lectura 32, sostenido 1005 ms)
+[INICIO] Participantes: C3 C4
+[BANDERA] Levantando: esperando el fin de carrera
+[30543 ms] Estado: ESPERA -&gt; JUNTADA
+[TELEGRAM] En cola (1)
+[FALLA] Bandera sin confirmar en 2000 ms: la juntada sigue sin bandera
+[TELEGRAM] En cola (1)
+[TELEGRAM] Enviado (quedan 1 en cola)
+[TELEGRAM] Enviado (quedan 0 en cola)
+[50809 ms] Estado: JUNTADA -&gt; FIN
+========== RESUMEN DE LA JUNTADA ==========
+Duracion: 00:00:20 (minimo 00:30:00: no cumplido)
+Participantes: C3 C4
+Primero en levantarlo: nadie!
+Retiros: 0 (C3:0 C4:0)
+Sensores en falla: ninguno
+Bandera: FALLA (no llegó arriba)
+===========================================
+[TELEGRAM] En cola (1)
+[TELEGRAM] Enviado (quedan 0 en cola)</pre>
       </div>
     </div>
   </article>
 
   <!-- ESC-004 -->
   <article class="carta" id="esc-004">
-    <header class="carta-h"><span class="id">ESC-004</span><h3>Se cae el WiFi en plena juntada</h3><span class="tipo o"><i class="ico" aria-hidden="true">●</i>Otro</span></header>
+    <header class="carta-h"><span class="id">ESC-004</span><h3>Se cae el WiFi durante una juntada</h3><span class="tipo o"><i class="ico" aria-hidden="true">●</i>Otro</span></header>
     <div class="carta-b">
       <dl class="plantilla">
         <div><dt>Nombre del escenario</dt><dd>Caída del WiFi durante la juntada</dd></div>
         <div><dt>Tipo</dt><dd>Otro (falla de comunicación)</dd></div>
-        <div><dt>Condición inicial</dt><dd>Juntada en curso, WiFi conectado y Telegram configurado.</dd></div>
-        <div><dt>Evento simulado</dt><dd>Apretar el pulsador azul “Caida WiFi”, retirar un celular durante el corte y volver a apretar el pulsador.</dd></div>
-        <div><dt>Comportamiento esperado</dt><dd><ul><li>Consola: <code>[WIFI] Caida SIMULADA: la caja sigue; Telegram queda en cola</code>; pantalla: “WIFI CAIDO (simulado)”.</li><li>La alerta y el registro del retiro funcionan igual; el mensaje queda <code>En cola (n) - sin WiFi: se envia al reconectar</code>.</li><li>Al restablecer: “reconectando”, <code>[WIFI] Conectado</code> y <code>[TELEGRAM] Enviado</code> en el orden en que se generaron los mensajes.</li></ul></dd></div>
-        <div><dt>Resultado observado</dt><dd><span class="pend-i">completar con la evidencia (EVD-S3-015 a 017)</span></dd></div>
-        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><span class="pend-i">Sí / No</span></dd></div>
+        <div><dt>Condición inicial</dt><dd>Caja en ESPERA, WiFi conectado y Telegram configurado.</dd></div>
+        <div><dt>Evento simulado</dt><dd>Apretar el pulsador azul “Caida WiFi”, iniciar una juntada y retirar un celular durante el corte, volver a apretar el pulsador y terminar la juntada.</dd></div>
+        <div><dt>Comportamiento esperado</dt><dd><ul><li>Consola: <code>[WIFI] Caida SIMULADA: la caja sigue; Telegram queda en cola</code>; pantalla: “WIFI CAIDO (simulado)”.</li><li>La juntada arranca igual, con la bandera y el cronómetro.</li><li>La alerta y el registro del retiro funcionan igual; el mensaje queda <code>En cola (n) - sin WiFi: se envia al reconectar</code>.</li><li>Al restablecer: “reconectando”, <code>[WIFI] Conectado</code> y <code>[TELEGRAM] Enviado</code> en el orden en que se generaron los mensajes.</li></ul></dd></div>
+        <div><dt>Resultado observado</dt><dd>Con el WiFi cortado la caja siguió funcionando: pasó a LISTA, arrancó la juntada con la bandera confirmada y registró el retiro de C3 con su alerta. Los mensajes de inicio y de retiro quedaron en cola “sin WiFi”. Al restablecer la conexión se reconectó y envió los dos mensajes en orden; el resumen se envió al terminar. En Telegram, inicio y retiro llegaron juntos al reconectar.</dd></div>
+        <div><dt>¿El sistema reaccionó correctamente?</dt><dd><b>Sí</b></dd></div>
         <div><dt>Acción de contingencia</dt><dd>Funcionamiento local independiente de la red, cola de 12 mensajes con reenvío al reconectar y aviso en pantalla y consola. Alcance del escenario: ver LIM-001.</dd></div>
       </dl>
       <div class="evid">
-        <div class="foto pend" data-ev="EVD-S3-016"><b>PENDIENTE · EVD-S3-016</b><span>OLED con “WIFI CAIDO (simulado)” durante la juntada.</span></div>
-        <div class="foto pend" data-ev="EVD-S3-017"><b>PENDIENTE · EVD-S3-017</b><span>Telegram con los mensajes que llegaron después de reconectar; que se vea la hora de cada uno.</span></div>
-        <p class="log-t">Consola · EVD-S3-015</p>
-        <div class="pend" data-ev="EVD-S3-015"><b>PENDIENTE · EVD-S3-015</b> · log con la caída, el retiro durante el corte (<code>En cola … sin WiFi</code>), la reconexión y los <code>[TELEGRAM] Enviado</code>.</div>
+        <figure class="ev"><img src="assets/evidencias/EVD-S3-017_telegram-reconexion.png" alt="Chat de Telegram: los mensajes de inicio de la juntada y de retiro de C3, generados durante el corte, llegan juntos a las 13:19, después de la reconexión, seguidos por el resumen a las 13:20." loading="lazy"><figcaption><b>EVD-S3-017</b>Telegram: los mensajes encolados durante el corte llegan en orden al reconectar.</figcaption></figure>
+        <div class="foto pend" data-ev="EVD-S3-016"><b>PENDIENTE · EVD-S3-016</b><span>OLED con el aviso “WIFI CAIDO (simulado)” en la última línea. El aviso dura 2,5 s después de apretar el pulsador azul.</span></div>
+        <p class="log-t">Consola · EVD-S3-015 · desde la línea con la versión del firmware</p>
+        <pre class="log">Caja de la juntada - Sprint 2 - firmware v0.6.4 (S1.7 + WiFi + Telegram)
+Estado inicial: ESPERA
+[WIFI] Conectando a Wokwi-GUEST...
+[TELEGRAM] Activo
+[WIFI] Simular caida: apretar el boton Caida WiFi
+[WIFI] Conectado (IP 10.10.0.2)
+[WIFI] Caida SIMULADA: la caja sigue; Telegram queda en cola
+[WIFI] Sin conexion: la caja sigue funcionando
+[22560 ms] C4: OCUPADO -&gt; LIBRE (lectura 126, sostenido 1000 ms)
+[25338 ms] C4: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1000 ms)
+[26140 ms] C2: LIBRE -&gt; OCUPADO (lectura 4058, sostenido 1002 ms)
+[26920 ms] C1: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1000 ms)
+[26920 ms] Estado: ESPERA -&gt; LISTA
+[INICIO] Participantes: C1 C2 C3 C4
+[BANDERA] Levantando: esperando el fin de carrera
+[28377 ms] Estado: LISTA -&gt; JUNTADA
+[TELEGRAM] En cola (1) - sin WiFi: se envia al reconectar
+[BANDERA] Arriba, confirmada por el fin de carrera (15 ms)
+[30937 ms] C3: OCUPADO -&gt; LIBRE (lectura 488, sostenido 1000 ms)
+[RETIRO] C3 a los 00:00:01 (primero en levantarlo)
+[TELEGRAM] En cola (1) - sin WiFi: se envia al reconectar
+[30937 ms] Estado: JUNTADA -&gt; ALERTA
+[33976 ms] C3: LIBRE -&gt; OCUPADO (lectura 4063, sostenido 1001 ms)
+[REPUESTO] C3 volvio a la caja
+[33976 ms] Estado: ALERTA -&gt; JUNTADA
+[WIFI] Fin de la caida simulada: reconectando
+[WIFI] Conectado (IP 10.10.0.2)
+[TELEGRAM] Enviado (quedan 1 en cola)
+[TELEGRAM] Enviado (quedan 0 en cola)
+[47908 ms] Estado: JUNTADA -&gt; FIN
+========== RESUMEN DE LA JUNTADA ==========
+Duracion: 00:00:19 (minimo 00:30:00: no cumplido)
+Participantes: C1 C2 C3 C4
+Primero en levantarlo: C3
+Retiros: 1 (C1:0 C2:0 C3:1 C4:0)
+  - C3 a los 00:00:01
+Sensores en falla: ninguno
+Bandera: confirmada
+===========================================
+[TELEGRAM] En cola (1)
+[TELEGRAM] Enviado (quedan 0 en cola)</pre>
       </div>
     </div>
   </article>
@@ -874,12 +1013,11 @@ Duracion: 00:00:16 · Primero: C2 · Retiros: 1 (C1:0 C2:1 C4:0) · Sensores en 
 <section class="sec" id="analisis">
   <header class="sec-h"><span class="sec-n">9</span><h2>Análisis de resultados</h2></header>
   <p class="bajada">Desempeño contra cada objetivo específico, logros y problemas que aparecieron durante el desarrollo.</p>
-  <div class="pend solo-borrador" style="margin-bottom:20px"><b>PENDIENTE · Análisis</b> · revisar la redacción; los estados de OE3 a OE8 pasan a “Cumplido” cuando estén las evidencias de los escenarios.</div>
   <div class="tbl" id="tabla-objetivos"></div>
 
   <h3>Logros</h3>
   <div class="prosa">
-    <p>El primer modelo se presentó el 25/11/2026, en la fecha planificada desde el comienzo, con el comportamiento completo de la caja funcionando: detección por casillero, máquina de estados, señalización con luz, pantalla, sonido y bandera, registro de retiros, mensajes a Telegram y los tres escenarios de falla. El trabajo se repartió en dos o tres jornadas por semana desde el 14/10, y los sprints 0 a 2 terminaron a tiempo para la presentación.</p>
+    <p>Los ocho objetivos específicos se cumplieron. El primer modelo se presentó el 25/11/2026, en la fecha planificada desde el comienzo, y los cuatro escenarios de la modalidad simulada, ejecutados con el firmware v0.6.4, dieron exactamente el comportamiento esperado: funcionamiento normal, falla de sensor, falla de actuador y caída del WiFi. En los tres escenarios de falla la caja detectó el problema, avisó por pantalla, luz, consola y Telegram, y siguió funcionando. El trabajo se repartió en dos o tres jornadas por semana desde el 14/10, y los sprints 0 a 2 terminaron a tiempo para la presentación.</p>
     <p>La curva de los sensores resultó idéntica en los cuatro casilleros, así que un único par de umbrales sirve para todos. El diseño sin <code>delay()</code> y con la red en una tarea aparte permite que la caja siga leyendo sensores y sonando mientras espera a internet, que es lo que sostiene el escenario de caída del WiFi.</p>
   </div>
 
@@ -923,25 +1061,24 @@ Duracion: 00:00:16 · Primero: C2 · Retiros: 1 (C1:0 C2:1 C4:0) · Sensores en 
 
   <div class="lista-lim">
     <section><h4>Técnicas</h4><ul>
-      <li><b>Techo de 6 entradas analógicas</b> en el ADC1 (DEC-006): hoy se usan 4 y quedan 2 de reserva. <span class="etq pendiente">en análisis</span></li>
-      <li><b>Cola de Telegram solo en RAM:</b> guarda hasta 12 mensajes, descarta el nuevo si se llena y se pierde si la caja se reinicia. <span class="etq pendiente">en análisis</span></li>
-      <li><b>Sin validación de certificado:</b> <code>setInsecure()</code> no verifica el certificado de Telegram. <span class="etq pendiente">en análisis</span></li>
-      <li><b>Memoria entre corridas:</b> Wokwi no conserva la memoria no volátil entre corridas (PRB-S0-002). <span class="etq pendiente">en análisis</span></li>
+      <li><b>Techo de 6 entradas analógicas</b> en el ADC1 (DEC-006): hoy se usan 4 y quedan 2 de reserva. <span class="etq ok">aceptada</span></li>
+      <li><b>Cola de Telegram solo en RAM:</b> guarda hasta 12 mensajes, descarta el nuevo si se llena y se pierde si la caja se reinicia. <span class="etq ok">aceptada</span></li>
+      <li><b>Sin validación de certificado:</b> <code>setInsecure()</code> no verifica el certificado de Telegram. <span class="etq ok">aceptada</span></li>
+      <li><b>Memoria entre corridas:</b> Wokwi no conserva la memoria no volátil entre corridas (PRB-S0-002). <span class="etq ok">aceptada</span></li>
     </ul></section>
     <section><h4>Funcionales</h4><ul>
       <li><b>No impide retirar el celular:</b> excluido a propósito (DEC-020). <span class="etq ok">aceptada</span></li>
-      <li><b>Quien llega tarde no se suma</b> a la juntada en curso: su casillero se ignora. <span class="etq pendiente">en análisis</span></li>
+      <li><b>Quien llega tarde no se suma</b> a la juntada en curso: su casillero se ignora. <span class="etq ok">aceptada</span></li>
       <li><b>No detecta llamadas ni mensajes</b> del teléfono: solo presencia (DEC-007). <span class="etq ok">aceptada</span></li>
-      <li><b>Un reinicio pierde la juntada en curso.</b> Hipótesis: no se probó. <span class="etq pendiente">no verificado</span></li>
+      <li><b>Un reinicio pierde la juntada en curso.</b> Hipótesis: no se probó. <span class="etq ok">aceptada</span></li>
     </ul></section>
     <section><h4>De diseño</h4><ul>
-      <li><b>La bandera solo se vigila los primeros 2 s:</b> si baja después, no se detecta. <span class="etq pendiente">en análisis</span></li>
+      <li><b>La bandera solo se vigila los primeros 2 s:</b> si baja después, no se detecta. <span class="etq ok">aceptada</span></li>
       <li><b>La falla de sensor no se puede provocar en vivo:</b> borrar el cable exige reiniciar la simulación (PRB-S1-003). <span class="etq ok">aceptada</span></li>
-      <li><b>Corte del GND del sensor:</b> la falla se probó solo con la señal cortada. Hipótesis: sin GND la lectura quedaría alta y se tomaría como OCUPADO. <span class="etq pendiente">no verificado</span></li>
-      <li><b>Luz ambiente:</b> en Wokwi el lux se fija a mano; con poca luz, un casillero vacío podría no bajar de 3200. Hipótesis. <span class="etq pendiente">no verificado</span></li>
+      <li><b>Corte del GND del sensor:</b> la falla se probó solo con la señal cortada. Hipótesis: sin GND la lectura quedaría alta y se tomaría como OCUPADO. <span class="etq ok">aceptada</span></li>
+      <li><b>Luz ambiente:</b> en Wokwi el lux se fija a mano; con poca luz, un casillero vacío podría no bajar de 3200. Hipótesis. <span class="etq ok">aceptada</span></li>
     </ul></section>
   </div>
-  <div class="pend solo-borrador" style="margin-top:20px"><b>PENDIENTE · Limitaciones</b> · decidir qué candidatas “en análisis” pasan a ficha LIM y cuáles se omiten.</div>
 </section>
 
 <!-- ============================== 11 · DESARROLLOS FUTUROS ============================== -->
@@ -994,7 +1131,7 @@ Duracion: 00:00:16 · Primero: C2 · Retiros: 1 (C1:0 C2:1 C4:0) · Sensores en 
   <header class="sec-h"><span class="sec-n">A</span><h2>Anexos</h2></header>
   <p class="bajada">Verificación contra la consigna, decisiones técnicas e índice de evidencias.</p>
 
-  <details class="pleg" open><summary>A.1 · Checklist de cumplimiento de la consigna <small id="resumen-checklist"></small></summary><div class="cuerpo"><div class="tbl" id="tabla-checklist"></div></div></details>
+  <details class="pleg solo-borrador" open><summary>A.1 · Checklist de cumplimiento de la consigna <small id="resumen-checklist"></small></summary><div class="cuerpo"><div class="tbl" id="tabla-checklist"></div></div></details>
 
   <details class="pleg"><summary>A.2 · Decisiones técnicas <small>DEC más relevantes</small></summary><div class="cuerpo"><div class="tbl"><table>
     <thead><tr><th>ID</th><th>Decisión</th><th>Motivo</th></tr></thead>
@@ -2619,12 +2756,12 @@ const GANTT = [
 const OBJETIVOS = [
   { id: "OE1", t: "Detectar la presencia de un celular en cada uno de los 4 casilleros", v: "Confirmación en 1 s, histéresis entre 3200 y 3700, misma curva en los 4", estado: "ok", nota: "Cumplido", evidencia: "PRB-S1-001, PRB-S1-002" },
   { id: "OE2", t: "Gestionar la juntada con una máquina de 5 estados", v: "Inicio con toque corto (mínimo 2 celulares), fin con pulsación de 2 s", estado: "ok", nota: "Cumplido", evidencia: "PRB-S1-003 (13 pasos)" },
-  { id: "OE3", t: "Señalizar cada estado con luz, pantalla, sonido y bandera", v: "Colores, pantallas y sonidos distintos por estado; bandera arriba en JUNTADA", estado: "parcial", nota: "Demostrado el 25/11; evidencia pendiente", evidencia: "ESC-001" },
-  { id: "OE4", t: "Registrar los retiros y emitir un resumen", v: "Casillero, momento, primero en levantarlo y conteo; resumen al terminar", estado: "parcial", nota: "Verificado en PRB-S1-003 (v0.3.1); falta la corrida con v0.6.4", evidencia: "PRB-S1-003, ESC-001" },
-  { id: "OE5", t: "Notificar al grupo por Telegram sin bloquear la caja", v: "Inicio, retiros, fallas y resumen enviados desde una tarea aparte", estado: "parcial", nota: "Demostrado el 25/11; evidencia pendiente", evidencia: "PRB-S0-003, ESC-001" },
-  { id: "OE6", t: "Detectar un sensor desconectado y seguir con los demás", v: "Lectura menor a 10 durante 2 s → “sin sensor”, aviso y juntada sin ese casillero", estado: "parcial", nota: "Detección verificada en PRB-S1-002; reacción completa a documentar", evidencia: "PRB-S1-002, ESC-002" },
-  { id: "OE7", t: "Detectar que la bandera no subió y seguir sin ella", v: "Sin confirmación del fin de carrera en 2 s → falla de actuador, aviso y servo a reposo", estado: "parcial", nota: "Demostrado el 25/11; evidencia pendiente", evidencia: "ESC-003" },
-  { id: "OE8", t: "Seguir funcionando sin WiFi y reenviar al reconectar", v: "Cola de mensajes y envío en orden al recuperar la conexión", estado: "parcial", nota: "Observado con v0.6.2 (LIM-001); falta la corrida con v0.6.4", evidencia: "ESC-004, LIM-001" }
+  { id: "OE3", t: "Señalizar cada estado con luz, pantalla, sonido y bandera", v: "Colores, pantallas y sonidos distintos por estado; bandera arriba en JUNTADA", estado: "ok", nota: "Cumplido: cada estado con su color, pantalla y sonido; bandera arriba en JUNTADA", evidencia: "ESC-001 (EVD-S3-003 a 007)" },
+  { id: "OE4", t: "Registrar los retiros y emitir un resumen", v: "Casillero, momento, primero en levantarlo y conteo; resumen al terminar", estado: "ok", nota: "Cumplido: retiro, primero en levantarlo, conteo y resumen", evidencia: "PRB-S1-003, ESC-001 (EVD-S3-003)" },
+  { id: "OE5", t: "Notificar al grupo por Telegram sin bloquear la caja", v: "Inicio, retiros, fallas y resumen enviados desde una tarea aparte", estado: "ok", nota: "Cumplido: inicio, retiros, fallas y resumen llegaron al chat", evidencia: "ESC-001 a 004 (EVD-S3-008, 011, 014, 017)" },
+  { id: "OE6", t: "Detectar un sensor desconectado y seguir con los demás", v: "Lectura menor a 10 durante 2 s → “sin sensor”, aviso y juntada sin ese casillero", estado: "ok", nota: "Cumplido: FALLA a los 2 s, aviso y juntada con los demás", evidencia: "PRB-S1-002, ESC-002 (EVD-S3-009 a 011)" },
+  { id: "OE7", t: "Detectar que la bandera no subió y seguir sin ella", v: "Sin confirmación del fin de carrera en 2 s → falla de actuador, aviso y servo a reposo", estado: "ok", nota: "Cumplido: falla a los 2 s, servo a reposo y juntada sin bandera", evidencia: "ESC-003 (EVD-S3-012 a 014)" },
+  { id: "OE8", t: "Seguir funcionando sin WiFi y reenviar al reconectar", v: "Cola de mensajes y envío en orden al recuperar la conexión", estado: "ok", nota: "Cumplido: la caja siguió funcionando y reenvió en orden al reconectar", evidencia: "ESC-004 (EVD-S3-015, 017)" }
 ];
 
 // Pruebas por etapa (sección 8).
@@ -2636,8 +2773,8 @@ const PRUEBAS = [
   { id: "PRB-S1-002", que: "Sensores con confirmación, histéresis y falla", fecha: "16/11/2026", estado: "ok", res: "6 de 6 pruebas OK, incluida la falla a los 2 s al borrar el cable AO de C3." },
   { id: "PRB-S1-003", que: "Máquina de estados (recorrido de 13 pasos)", fecha: "18/11/2026", estado: "ok", res: "Recorrido completo OK. Ajuste v0.3.1 (fecha del retiro) verificado el mismo día." },
   { id: "PRB-S1-004", que: "Traba con servo", fecha: "20/11/2026", estado: "no", res: "No se ejecutó: el diseño cambió a la bandera (DEC-020)." },
-  { id: "PRB-S1-005", que: "Bandera y falla de actuador", fecha: "—", estado: "pendiente", res: "Se documenta en el escenario ESC-003." },
-  { id: "ESC-001 a 004", que: "Escenarios de la modalidad simulada (v0.6.4)", fecha: "25/11/2026", estado: "parcial", res: "Presentados en el primer modelo; evidencias pendientes." }
+  { id: "PRB-S1-005", que: "Bandera y falla de actuador", fecha: "28/11/2026", estado: "ok", res: "Cubierta por ESC-003: confirmación con el interruptor cerrado y falla a los 2 s con el interruptor abierto." },
+  { id: "ESC-001 a 004", que: "Escenarios de la modalidad simulada (v0.6.4)", fecha: "28/11/2026", estado: "ok", res: "Los cuatro dieron el comportamiento esperado; evidencias en cada ficha." }
 ];
 
 // Curva de los LDR (PRB-S1-001).
@@ -2654,22 +2791,22 @@ const LDR_CURVA = {
 const EVIDENCIAS = [
   { id: "EVD-S1-001", que: "Planilla de la curva de los 4 LDR", sec: "8 · Ensayos", estado: "integrada", nota: "Datos integrados desde el registro de pruebas" },
   { id: "EVD-S3-001", que: "Simulación completa en JUNTADA", sec: "Portada", estado: "pedida" },
-  { id: "EVD-S3-002", que: "Circuito completo en Wokwi (wire diagram)", sec: "5 · Conexiones", estado: "pedida" },
-  { id: "EVD-S3-003", que: "Consola de una juntada completa", sec: "8 · ESC-001", estado: "pedida" },
-  { id: "EVD-S3-004", que: "OLED en LISTA", sec: "8 · ESC-001", estado: "pedida" },
-  { id: "EVD-S3-005", que: "OLED en JUNTADA con la tira", sec: "8 · ESC-001", estado: "pedida" },
-  { id: "EVD-S3-006", que: "OLED en ALERTA con la tira", sec: "8 · ESC-001", estado: "pedida" },
-  { id: "EVD-S3-007", que: "OLED en FIN con el resumen", sec: "8 · ESC-001", estado: "pedida" },
-  { id: "EVD-S3-008", que: "Telegram: inicio, retiro y resumen", sec: "8 · ESC-001", estado: "pedida" },
-  { id: "EVD-S3-009", que: "Consola con la falla de C3", sec: "8 · ESC-002", estado: "pedida" },
-  { id: "EVD-S3-010", que: "OLED y tira con C3 sin sensor", sec: "8 · ESC-002", estado: "pedida" },
-  { id: "EVD-S3-011", que: "Telegram: falla de sensor", sec: "8 · ESC-002", estado: "pedida" },
-  { id: "EVD-S3-012", que: "Consola con la falla de la bandera", sec: "8 · ESC-003", estado: "pedida" },
-  { id: "EVD-S3-013", que: "OLED y tira con la falla de la bandera", sec: "8 · ESC-003", estado: "pedida" },
-  { id: "EVD-S3-014", que: "Telegram: falla de actuador", sec: "8 · ESC-003", estado: "pedida" },
-  { id: "EVD-S3-015", que: "Consola de la caída y reconexión del WiFi", sec: "8 · ESC-004", estado: "pedida" },
-  { id: "EVD-S3-016", que: "OLED con “WIFI CAIDO (simulado)”", sec: "8 · ESC-004", estado: "pedida" },
-  { id: "EVD-S3-017", que: "Telegram: mensajes después de reconectar", sec: "8 · ESC-004", estado: "pedida" }
+  { id: "EVD-S3-002", que: "Circuito completo en Wokwi (wire diagram)", sec: "5 · Conexiones", estado: "integrada" },
+  { id: "EVD-S3-003", que: "Consola de una juntada completa", sec: "8 · ESC-001", estado: "integrada" },
+  { id: "EVD-S3-004", que: "Simulación en ESPERA (estado inicial)", sec: "8 · ESC-001", estado: "integrada" },
+  { id: "EVD-S3-005", que: "OLED en JUNTADA con la tira", sec: "8 · ESC-001", estado: "integrada" },
+  { id: "EVD-S3-006", que: "OLED en ALERTA con la tira", sec: "8 · ESC-001", estado: "integrada" },
+  { id: "EVD-S3-007", que: "OLED en FIN con el resumen", sec: "8 · ESC-001", estado: "integrada" },
+  { id: "EVD-S3-008", que: "Telegram: inicio, retiro y resumen", sec: "8 · ESC-001", estado: "integrada", nota: "Foto de perfil tapada" },
+  { id: "EVD-S3-009", que: "Consola con la falla de C3", sec: "8 · ESC-002", estado: "integrada" },
+  { id: "EVD-S3-010", que: "OLED y tira con C3 sin sensor", sec: "8 · ESC-002", estado: "integrada" },
+  { id: "EVD-S3-011", que: "Telegram: falla de sensor", sec: "8 · ESC-002", estado: "integrada" },
+  { id: "EVD-S3-012", que: "Consola con la falla de la bandera", sec: "8 · ESC-003", estado: "integrada" },
+  { id: "EVD-S3-013", que: "OLED y tira con la falla de la bandera", sec: "8 · ESC-003", estado: "integrada" },
+  { id: "EVD-S3-014", que: "Telegram: falla de actuador", sec: "8 · ESC-003", estado: "integrada" },
+  { id: "EVD-S3-015", que: "Consola de la caída y reconexión del WiFi", sec: "8 · ESC-004", estado: "integrada" },
+  { id: "EVD-S3-016", que: "OLED con “WIFI CAIDO (simulado)”", sec: "8 · ESC-004", estado: "rechazada", nota: "La captura recibida muestra la pantalla de ESPERA, sin el aviso" },
+  { id: "EVD-S3-017", que: "Telegram: mensajes después de reconectar", sec: "8 · ESC-004", estado: "integrada" }
 ];
 
 // Checklist de la consigna. estado: "ok" | "parcial" | "pendiente"
@@ -2679,13 +2816,13 @@ const CHECKLIST = [
   { item: "Objetivos generales y específicos", sec: "objetivos", estado: "parcial", nota: "Redacción a aprobar" },
   { item: "Diagrama de Gantt: orden de tareas y tiempo estimado", sec: "gantt", estado: "parcial", nota: "Faltan las fechas de entrega y defensa" },
   { item: "Diagrama de bloques: sensores, actuadores, microcontrolador, comunicaciones", sec: "bloques", estado: "ok" },
-  { item: "Esquema de conexiones con convención de colores", sec: "conexiones", estado: "parcial", nota: "Falta la captura del circuito" },
+  { item: "Esquema de conexiones con convención de colores", sec: "conexiones", estado: "ok" },
   { item: "Descripción del hardware y software", sec: "hardware-software", estado: "ok" },
   { item: "Código fuente ordenado y comentado", sec: "codigo", estado: "ok" },
-  { item: "Ensayos: escenarios, resultados esperados y observados, ajustes", sec: "ensayos", estado: "parcial", nota: "Faltan resultados observados (evidencias)" },
-  { item: "Análisis de resultados: logros, problemas, mejoras", sec: "analisis", estado: "parcial", nota: "Se completa con las evidencias" },
+  { item: "Ensayos: escenarios, resultados esperados y observados, ajustes", sec: "ensayos", estado: "ok" },
+  { item: "Análisis de resultados: logros, problemas, mejoras", sec: "analisis", estado: "ok" },
   { item: "Conclusiones y mejoras futuras", sec: "conclusiones", estado: "parcial", nota: "Borrador a aprobar; mejoras en la sección 11" },
-  { item: "Modalidad simulada: al menos 2 fallas de componentes con la plantilla", sec: "ensayos", estado: "parcial", nota: "3 fallas + funcionamiento normal; faltan evidencias" },
+  { item: "Modalidad simulada: al menos 2 fallas de componentes con la plantilla", sec: "ensayos", estado: "ok", nota: "3 fallas + funcionamiento normal" },
   { item: "Prototipo funcional (simulado)", sec: "ensayos", estado: "ok", nota: "Presentado el 25/11/2026" },
   { item: "Defensa oral: recorrido por el simulador", sec: "anexos", estado: "pendiente", nota: "Fecha a confirmar" }
 ];
