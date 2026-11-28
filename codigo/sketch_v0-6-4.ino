@@ -130,11 +130,11 @@ constexpr uint32_t SERIAL_BAUDIOS = 115200;
 constexpr int      WIFI_CANAL        = 6;        // canal fijo: Wokwi conecta más rápido
 constexpr uint32_t WIFI_REINTENTO_MS = 15000;    // sin conexión: nuevo intento cada 15 s (sin bloquear)
 
-// ATENCIÓN: completar SOLO en tu copia de Wokwi. No subir ni compartir el proyecto con estos
+// ATENCIÓN: completar SOLO en la copia local de Wokwi. No subir ni compartir el proyecto con estos
 // valores (el gateway público de Wokwi monitorea el tráfico). Con los valores de ejemplo,
 // los mensajes no se envían: se muestran por Serial para poder probar sin token.
-#define TELEGRAM_TOKEN   "TU_TOKEN"
-#define TELEGRAM_CHAT_ID "TU_CHAT_ID"
+#define TELEGRAM_TOKEN   "TOKEN"
+#define TELEGRAM_CHAT_ID "CHAT_ID"
 
 constexpr uint8_t  TELEGRAM_COLA              = 12;    // mensajes que esperan envío (RAM)
 constexpr uint16_t TELEGRAM_TEXTO_MAX         = 600;   // largo máximo de un mensaje
@@ -1240,7 +1240,7 @@ static bool     caidaSimulada = false;
 static uint32_t ultimoIntentoWifi = 0;
 
 static bool telegramConfigurado() {
-  return strcmp(TELEGRAM_TOKEN, "TU_TOKEN") != 0 && strcmp(TELEGRAM_CHAT_ID, "TU_CHAT_ID") != 0;
+  return strcmp(TELEGRAM_TOKEN, "TOKEN") != 0 && strcmp(TELEGRAM_CHAT_ID, "CHAT_ID") != 0;
 }
 
 bool redConectada() { return WiFi.status() == WL_CONNECTED; }

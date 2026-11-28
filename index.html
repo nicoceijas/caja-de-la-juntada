@@ -388,7 +388,7 @@ details.pleg>.cuerpo{padding:0 18px 18px}
     <div class="foto pend" data-ev="EVD-S3-001"><b>PENDIENTE · EVD-S3-001</b><span>Captura de toda la simulación en Wokwi corriendo en estado JUNTADA: circuito completo, OLED con el cronómetro andando y la tira con la luz ambiente encendida.</span></div>
     <figcaption><b>EVD-S3-001</b>La simulación completa en Wokwi durante una juntada.</figcaption>
   </figure>
-  <p class="nota solo-borrador">Los botones al video demostrativo y al proyecto de Wokwi se agregan en la portada cuando estén los links (cargarlos en <code>PORTADA.video</code> y <code>PORTADA.wokwi</code>; el proyecto de Wokwi tiene que tener <code>TU_TOKEN</code> y <code>TU_CHAT_ID</code>, no las credenciales reales).</p>
+  <p class="nota solo-borrador">Los botones al video demostrativo y al proyecto de Wokwi se agregan en la portada cuando estén los links (cargarlos en <code>PORTADA.video</code> y <code>PORTADA.wokwi</code>; el proyecto de Wokwi tiene que tener <code>TOKEN</code> y <code>CHAT_ID</code>, no las credenciales reales).</p>
 </section>
 
 <!-- ============================== 1 · INTRODUCCIÓN ============================== -->
@@ -677,7 +677,7 @@ details.pleg>.cuerpo{padding:0 18px 18px}
   <div class="cols">
     <div class="prosa">
       <p>La única comunicación con la nube implementada es el envío a Telegram, directo desde el ESP32 con un <code>POST</code> HTTPS a la API de bots (DEC-017). Se eligió Telegram porque su API de bots es gratuita y simple; WhatsApp no ofrece una vía simple y gratuita desde un microcontrolador (DEC-009). Enviarlo desde el ESP32 evita depender de una función en la nube, que en Firebase exige un plan pago.</p>
-      <p>En la simulación, <code>WiFiClientSecure</code> usa <code>setInsecure()</code> y no valida el certificado de Telegram (limitación técnica, sección 10). El token del bot y el <code>chat_id</code> se cargan solo en la copia local del proyecto; el código publicado los tiene en <code>TU_TOKEN</code> y <code>TU_CHAT_ID</code>.</p>
+      <p>En la simulación, <code>WiFiClientSecure</code> usa <code>setInsecure()</code> y no valida el certificado de Telegram (limitación técnica, sección 10). El token del bot y el <code>chat_id</code> se cargan solo en la copia local del proyecto; el código publicado los tiene en <code>TOKEN</code> y <code>CHAT_ID</code>.</p>
     </div>
     <div class="tbl"><table>
       <thead><tr><th>Evento</th><th>Mensaje a Telegram</th></tr></thead>
@@ -730,7 +730,7 @@ details.pleg>.cuerpo{padding:0 18px 18px}
         <a class="btn chico claro" href="assets/sketch_v0-6-4.ino" download="sketch.ino">Descargar sketch.ino</a>
       </div>
       <div class="codigo largo"><div class="codigo-h"><span>sketch.ino · Caja de la juntada · v0.6.4</span><span>C++ · Arduino</span></div><pre><code id="codigo-todo">Abrí este bloque para ver el código.</code></pre></div>
-      <p class="nota">Las credenciales de Telegram están reemplazadas por <code>TU_TOKEN</code> y <code>TU_CHAT_ID</code>. Con esos valores la caja funciona igual y muestra los mensajes solo por consola.</p>
+      <p class="nota">Las credenciales de Telegram están reemplazadas por <code>TOKEN</code> y <code>CHAT_ID</code>. Con esos valores la caja funciona igual y muestra los mensajes solo por consola.</p>
     </div>
   </details>
 </section>
@@ -1156,11 +1156,11 @@ constexpr uint32_t SERIAL_BAUDIOS = 115200;
 constexpr int      WIFI_CANAL        = 6;        // canal fijo: Wokwi conecta más rápido
 constexpr uint32_t WIFI_REINTENTO_MS = 15000;    // sin conexión: nuevo intento cada 15 s (sin bloquear)
 
-// ATENCIÓN: completar SOLO en tu copia de Wokwi. No subir ni compartir el proyecto con estos
+// ATENCIÓN: completar SOLO en la copia local de Wokwi. No subir ni compartir el proyecto con estos
 // valores (el gateway público de Wokwi monitorea el tráfico). Con los valores de ejemplo,
 // los mensajes no se envían: se muestran por Serial para poder probar sin token.
-#define TELEGRAM_TOKEN   "TU_TOKEN"
-#define TELEGRAM_CHAT_ID "TU_CHAT_ID"
+#define TELEGRAM_TOKEN   "TOKEN"
+#define TELEGRAM_CHAT_ID "CHAT_ID"
 
 constexpr uint8_t  TELEGRAM_COLA              = 12;    // mensajes que esperan envío (RAM)
 constexpr uint16_t TELEGRAM_TEXTO_MAX         = 600;   // largo máximo de un mensaje
@@ -2266,7 +2266,7 @@ static bool     caidaSimulada = false;
 static uint32_t ultimoIntentoWifi = 0;
 
 static bool telegramConfigurado() {
-  return strcmp(TELEGRAM_TOKEN, "TU_TOKEN") != 0 && strcmp(TELEGRAM_CHAT_ID, "TU_CHAT_ID") != 0;
+  return strcmp(TELEGRAM_TOKEN, "TOKEN") != 0 && strcmp(TELEGRAM_CHAT_ID, "CHAT_ID") != 0;
 }
 
 bool redConectada() { return WiFi.status() == WL_CONNECTED; }

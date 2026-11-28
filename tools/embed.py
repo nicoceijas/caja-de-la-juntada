@@ -40,7 +40,7 @@ def main():
     assert "</script" not in ino.lower()
     for clave in ("TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"):
         linea = next(l for l in ino.splitlines() if l.startswith(f"#define {clave}"))
-        assert '"TU_TOKEN"' in linea or '"TU_CHAT_ID"' in linea, f"¡{clave} tiene un valor real! No se embebe."
+        assert '"TOKEN"' in linea or '"CHAT_ID"' in linea, f"¡{clave} tiene un valor real! No se embebe."
     html = reemplazar(html, "/*FUENTES*/", "/*/FUENTES*/", "\n" + css_fuentes() + "\n")
     html = reemplazar(html, "/*INO*/", "/*/INO*/", "\n" + ino + "\n")
     HTML.write_text(html, encoding="utf-8")

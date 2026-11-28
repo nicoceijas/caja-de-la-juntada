@@ -13,7 +13,7 @@ Una caja con cuatro casilleros donde cada participante de una juntada deja el ce
 | Ruta | Contenido |
 |---|---|
 | `index.html` | El informe. Los datos editables (portada, Gantt, pruebas, evidencias, checklist) están en el primer `<script>` del final del archivo. |
-| `codigo/sketch_v0-6-4.ino` | Firmware vigente. Las credenciales de Telegram están reemplazadas por `TU_TOKEN` y `TU_CHAT_ID`. |
+| `codigo/sketch_v0-6-4.ino` | Firmware vigente. Las credenciales de Telegram están reemplazadas por `TOKEN` y `CHAT_ID`. |
 | `assets/` | Fuentes tipográficas, copia descargable del firmware e imágenes de evidencia. |
 | `tools/embed.py` | Vuelve a embeber las fuentes y el firmware en `index.html` después de cambiar el `.ino`. |
 
